@@ -209,14 +209,33 @@ namespace SmartBuwabaJarvis {
    request.Method = "POST";
    request.ContentType = "application/json; charset=utf-8";
    request.Accept = "application/json";
-   request.Timeout = 35000;
-   request.ReadWriteTimeout = 35000;
-   using (Stream stream = request.GetRequestStream()) stream.Write(bytes,0,bytes.Length);
-   using (var response = (HttpWebResponse)request.GetResponse())
-   using (var reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8)) {
-    var data = json.Deserialize<Dictionary<string,object>>(reader.ReadToEnd());
-    if (data != null && data.ContainsKey("reply")) return Convert.ToString(data["reply"]);
-    throw new Exception("AI server sinabweze yankho.");
+   request.Timeout = 45000;
+   request.ReadWriteTimeout = 45000;
+   try {
+    using (Stream stream = request.GetRequestStream()) stream.Write(bytes,0,bytes.Length);
+    using (var response = (HttpWebResponse)request.GetResponse())
+    using (var reader = new StreamReader(response.GetResponseStream(), Encoding.UTF8)) {
+     string body = reader.ReadToEnd();
+     var data = json.Deserialize<Dictionary<string,object>>(body);
+     if (data != null && data.ContainsKey("reply") && data["reply"] != null)
+      return Convert.ToString(data["reply"]);
+     string detail = data != null && data.ContainsKey("detail") ? Convert.ToString(data["detail"]) :
+                     data != null && data.ContainsKey("error") ? Convert.ToString(data["error"]) : "Server sinabweze yankho.";
+     throw new Exception(detail);
+    }
+   } catch (WebException ex) {
+    string detail = ex.Message;
+    try {
+     if (ex.Response != null) using (var reader = new StreamReader(ex.Response.GetResponseStream(), Encoding.UTF8)) {
+      string body = reader.ReadToEnd();
+      var data = json.Deserialize<Dictionary<string,object>>(body);
+      if (data != null) {
+       if (data.ContainsKey("detail")) detail = Convert.ToString(data["detail"]);
+       else if (data.ContainsKey("error")) detail = Convert.ToString(data["error"]);
+      }
+     }
+    } catch { }
+    throw new Exception("AI server: " + detail, ex);
    }
   }
 
