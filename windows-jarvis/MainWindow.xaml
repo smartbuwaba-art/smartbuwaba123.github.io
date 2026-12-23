@@ -1,60 +1,104 @@
 <Window x:Class="SmartBuwabaJarvis.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Smart Buwaba AI — Jarvis" Height="650" Width="980"
- MinHeight="560" MinWidth="760" Background="#080D18" Foreground="#EAF5FF"
- WindowStartupLocation="CenterScreen">
- <Grid Margin="22">
+ Title="SMART BUWABA // JARVIS" Height="760" Width="1180" MinHeight="650" MinWidth="940"
+ Background="#050A14" Foreground="#EAF7FF" WindowStartupLocation="CenterScreen">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Panel" Color="#0B1728"/>
+  <SolidColorBrush x:Key="Line" Color="#193C59"/>
+  <SolidColorBrush x:Key="Cyan" Color="#35D8FF"/>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#DDF7FF"/><Setter Property="Background" Value="#10263B"/>
+   <Setter Property="BorderBrush" Value="#245675"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="12,10"/><Setter Property="Margin" Value="0,5"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="Cursor" Value="Hand"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="24">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-  <DockPanel Grid.Row="0" Margin="0,0,0,18">
-   <Border Width="48" Height="48" CornerRadius="14" Background="#132A42" BorderBrush="#37C8FF" BorderThickness="1" DockPanel.Dock="Left">
-    <TextBlock Text="SB" FontSize="19" FontWeight="Bold" Foreground="#E8B95B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-   </Border>
-   <StackPanel Margin="13,2,0,0">
-    <TextBlock Text="SMART BUWABA AI" FontSize="18" FontWeight="Bold" Foreground="#37C8FF"/>
-    <TextBlock Text="JARVIS DESKTOP • WINDOWS 10" FontSize="10" Foreground="#91A9BF" Margin="0,4,0,0"/>
-   </StackPanel>
-   <TextBlock x:Name="StatusText" Text="● READY" Foreground="#67E6A5" FontSize="11" VerticalAlignment="Center" HorizontalAlignment="Right"/>
-  </DockPanel>
-  <Grid Grid.Row="1">
-   <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-   <Border Grid.Column="0" Background="#101B2B" CornerRadius="18" Padding="16">
-    <StackPanel>
-     <TextBlock Text="CONTROL CENTER" Foreground="#37C8FF" FontWeight="Bold" FontSize="12" Margin="0,0,0,14"/>
-     <Button Content="Open Notepad" Click="Notepad_Click" Margin="0,4" Padding="10" Background="#172B40" Foreground="White" BorderBrush="#274A67"/>
-     <Button Content="Open Calculator" Click="Calculator_Click" Margin="0,4" Padding="10" Background="#172B40" Foreground="White" BorderBrush="#274A67"/>
-     <Button Content="Open File Explorer" Click="Explorer_Click" Margin="0,4" Padding="10" Background="#172B40" Foreground="White" BorderBrush="#274A67"/>
-     <Button Content="Open Browser" Click="Browser_Click" Margin="0,4" Padding="10" Background="#172B40" Foreground="White" BorderBrush="#274A67"/>
-     <Separator Margin="0,16" Background="#29435A"/>
-     <TextBlock Text="VOICE" Foreground="#37C8FF" FontWeight="Bold" FontSize="12" Margin="0,0,0,8"/>
-     <Button x:Name="VoiceButton" Content="🎙 Start listening" Click="Voice_Click" Padding="11" Background="#123B50" Foreground="#EAF8FF" BorderBrush="#37C8FF"/>
-     <TextBlock Text="Voice recognition uses the Windows speech language installed on this PC." TextWrapping="Wrap" Foreground="#91A9BF" FontSize="10" Margin="0,10,0,0"/>
+  <Grid Grid.Row="0" Margin="0,0,0,20">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal">
+    <Border Width="52" Height="52" CornerRadius="16" BorderBrush="#35D8FF" BorderThickness="1.5" Background="#102B42">
+     <TextBlock Text="SB" FontSize="21" FontWeight="Bold" Foreground="#E8BD69" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <StackPanel Margin="14,2,0,0" VerticalAlignment="Center">
+     <TextBlock Text="SMART BUWABA" FontSize="21" FontWeight="Bold" Foreground="#46DFFF"/>
+     <TextBlock Text="J.A.R.V.I.S.  /  PERSONAL DESKTOP INTELLIGENCE" FontSize="10" Foreground="#6F9CB9" Margin="0,4,0,0"/>
     </StackPanel>
-   </Border>
-   <Border Grid.Column="2" Background="#101B2B" CornerRadius="18" Padding="18">
+   </StackPanel>
+   <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+    <TextBlock x:Name="StatusText" Text="● SYSTEM READY" Foreground="#6BE7B0" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+    <TextBlock Text="WINDOWS 10  •  SECURE LOCAL CONTROLS" Foreground="#66839C" FontSize="9" Margin="0,5,0,0"/>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="255"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <StackPanel Grid.Column="0">
+    <Border Background="#0B1728" BorderBrush="#183B57" BorderThickness="1" CornerRadius="18" Padding="16">
+     <StackPanel>
+      <TextBlock Text="CORE SYSTEM" Foreground="#45D9FF" FontSize="11" FontWeight="Bold"/>
+      <Grid Height="150" Margin="0,14,0,12">
+       <Ellipse Width="132" Height="132" Stroke="#164D70" StrokeThickness="1" Opacity=".9"/>
+       <Ellipse Width="112" Height="112" Stroke="#2389B5" StrokeThickness="2" Opacity=".8"/>
+       <Ellipse Width="90" Height="90">
+        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#2BDBFF" Offset="0"/><GradientStop Color="#0B3151" Offset=".48"/><GradientStop Color="#071321" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
+        <Ellipse.Stroke><SolidColorBrush Color="#5AE7FF"/></Ellipse.Stroke>
+       </Ellipse>
+       <TextBlock Text="SB" FontSize="29" FontWeight="Light" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Grid>
+      <TextBlock Text="BUWABA CORE" Foreground="#D9F7FF" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+      <TextBlock x:Name="AiStatusText" Text="AI LINK • READY TO CONNECT" Foreground="#7199B4" FontSize="9" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+     </StackPanel>
+    </Border>
+    <Border Background="#0B1728" BorderBrush="#183B57" BorderThickness="1" CornerRadius="18" Padding="15" Margin="0,14,0,0">
+     <StackPanel>
+      <TextBlock Text="QUICK COMMANDS" Foreground="#45D9FF" FontSize="11" FontWeight="Bold" Margin="0,0,0,9"/>
+      <Button Content="▣   Open Notepad" Click="Notepad_Click"/>
+      <Button Content="▦   Open Calculator" Click="Calculator_Click"/>
+      <Button Content="▤   File Explorer" Click="Explorer_Click"/>
+      <Button Content="◎   Open Browser" Click="Browser_Click"/>
+      <Button Content="⚙   Windows Settings" Click="Settings_Click"/>
+      <Separator Background="#1B3B55" Margin="0,12"/>
+      <Button x:Name="VoiceButton" Content="🎙   START VOICE" Click="Voice_Click" Background="#10364C" BorderBrush="#35D8FF" Padding="12"/>
+      <TextBlock Text="Microphone is active only while listening is switched on." TextWrapping="Wrap" Foreground="#7190A8" FontSize="9" Margin="2,8,2,0"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+   <Border Grid.Column="2" Background="#0B1728" BorderBrush="#183B57" BorderThickness="1" CornerRadius="18" Padding="20">
     <Grid>
      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-     <StackPanel Grid.Row="0">
-      <TextBlock Text="YOUR AI ASSISTANT" FontSize="12" Foreground="#37C8FF" FontWeight="Bold"/>
-      <TextBlock Text="Talk naturally. Give a command." FontSize="22" FontWeight="SemiBold" Margin="0,7,0,14"/>
-     </StackPanel>
+     <Grid Grid.Row="0" Margin="0,0,0,15">
+      <StackPanel>
+       <TextBlock Text="CONVERSATION INTERFACE" Foreground="#45D9FF" FontSize="11" FontWeight="Bold"/>
+       <TextBlock Text="Good day. How can I assist?" FontSize="23" FontWeight="SemiBold" Foreground="#EAF7FF" Margin="0,7,0,0"/>
+      </StackPanel>
+      <TextBlock Grid.Column="1" Text="● ENCRYPTION NOT CONFIGURED" Foreground="#D8B36B" FontSize="9" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+     </Grid>
      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
       <StackPanel x:Name="ChatPanel">
-       <Border Background="#14263A" CornerRadius="12" Padding="13" Margin="0,0,0,10">
-        <TextBlock Text="Moni! I’m Smart Buwaba Jarvis. I can open approved Windows apps and respond to basic commands. Type a command or start voice listening." TextWrapping="Wrap" Foreground="#DCEBFA"/>
+       <Border Background="#10243A" BorderBrush="#1C4967" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,10">
+        <StackPanel>
+         <TextBlock Text="SMART BUWABA // ONLINE" Foreground="#43D9FF" FontSize="10" FontWeight="Bold" Margin="0,0,0,6"/>
+         <TextBlock Text="Moni! Ndine Smart Buwaba Jarvis. Nditha kucheza nawe kudzera pa AI, kuyankha ndi mawu, komanso kutsegula mapulogalamu ovomerezeka pa Windows." TextWrapping="Wrap" Foreground="#DDEEFF" FontSize="14"/>
+        </StackPanel>
        </Border>
       </StackPanel>
      </ScrollViewer>
-     <TextBox x:Name="CommandBox" Grid.Row="2" Height="44" Margin="0,14,0,8" Padding="12" FontSize="14"
-       Background="#0A1422" Foreground="White" BorderBrush="#2B526F" KeyDown="CommandBox_KeyDown"
-       VerticalContentAlignment="Center" />
+     <Border Grid.Row="2" Background="#071321" BorderBrush="#24506D" BorderThickness="1" CornerRadius="12" Padding="5" Margin="0,14,0,9">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="CommandBox" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14" Padding="10" VerticalContentAlignment="Center" KeyDown="CommandBox_KeyDown"/>
+       <Button Grid.Column="1" Content="SEND  ➤" Click="Send_Click" Background="#35D8FF" Foreground="#04101B" BorderThickness="0" FontWeight="Bold" Padding="18,10" Margin="3"/>
+      </Grid>
+     </Border>
      <DockPanel Grid.Row="3">
-      <TextBlock Text="Safe mode: app-launch commands only; risky actions require confirmation." Foreground="#91A9BF" FontSize="10" VerticalAlignment="Center"/>
-      <Button Content="SEND" Click="Send_Click" Padding="18,9" Background="#37C8FF" Foreground="#061321" FontWeight="Bold" BorderThickness="0" HorizontalAlignment="Right"/>
+      <TextBlock Text="AI chat uses Smart Buwaba's secure server. PC actions are restricted to approved commands." Foreground="#6F8EA8" FontSize="9" VerticalAlignment="Center"/>
+      <TextBlock Text="VOICE + TEXT" Foreground="#45D9FF" FontSize="9" FontWeight="Bold" HorizontalAlignment="Right"/>
      </DockPanel>
     </Grid>
    </Border>
   </Grid>
-  <TextBlock Grid.Row="2" Text="SMART BUWABA • YOUR SMART AI ASSISTANT" Foreground="#617D95" FontSize="10" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+  <TextBlock Grid.Row="2" Text="SMART BUWABA AI  •  DESKTOP ASSISTANT  •  WINDOWS 10" Foreground="#4C6C85" FontSize="9" HorizontalAlignment="Center" Margin="0,14,0,0"/>
  </Grid>
 </Window>
