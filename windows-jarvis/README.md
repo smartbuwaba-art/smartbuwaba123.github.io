@@ -1,33 +1,45 @@
-# Smart Buwaba AI — Windows Jarvis prototype
+# Smart Buwaba AI — Jarvis for Windows 10
 
-A lightweight Windows desktop companion for Windows 10. This first milestone uses WPF/.NET Framework and Windows' installed speech-recognition and text-to-speech services; it has no camera requirement and no third-party runtime packages.
+A lightweight WPF desktop assistant designed for Windows 10 PCs without requiring a camera.
 
-## Current prototype features
-- Dark Smart Buwaba desktop interface.
-- Text command input and voice-listening toggle.
-- Text-to-speech replies.
-- Allowlisted launch commands for Notepad, Calculator, File Explorer and the default browser.
-- English voice grammar plus a few Chichewa command phrases.
+## Features in this build
+- Futuristic Smart Buwaba / Jarvis desktop interface.
+- Text chat connected to the existing Smart Buwaba secure AI backend:
+  `https://smart-buwaba-ai-theta.vercel.app/api/chat`
+- Text-to-speech replies using Windows speech voices.
+- Microphone listening using Windows Speech Recognition (Dictation Grammar).
+- Safe, allowlisted local commands:
+  - Open Notepad, Calculator, File Explorer, Browser, Windows Settings, Paint, Task Manager, Downloads.
+  - Show desktop.
+  - Lock the Windows session.
+- AI chat history kept in memory only while the app is running.
 
 ## Requirements
 - Windows 10.
-- .NET Framework 4.8 Developer Pack / compatible Visual Studio Build Tools with WPF support.
-- A microphone and a Windows speech-recognition language installed for voice input.
+- .NET Framework 4.8.
+- Microphone and a Windows speech-recognition language installed for voice input.
+- Internet connection for AI chat. The AI backend must remain deployed and configured with its server-side API key.
 
-## Build
-Open a Developer Command Prompt for Visual Studio in this folder and run:
+## Build locally
+Install Visual Studio Build Tools with the .NET desktop build tools and .NET Framework 4.8 targeting pack. Open a Developer Command Prompt and run:
 
 ```bat
 msbuild SmartBuwabaJarvis.csproj /p:Configuration=Release
 ```
 
-The executable is created at `bin\Release\SmartBuwabaJarvis.exe`.
+The executable will be at `bin\Release\SmartBuwabaJarvis.exe`.
 
-## Safety and scope
-This is an early, local prototype—not a full autonomous PC operator and not yet connected to a cloud AI model. It intentionally does not execute arbitrary shell commands, change security settings, send messages, submit payments, or access banking credentials. Future desktop actions should use an explicit allowlist and ask before destructive or external actions. Keep API keys out of the desktop source code; connect any AI service through a protected backend.
+## Download a compiled Windows build
+This repository includes a GitHub Actions workflow at `.github/workflows/build-windows-jarvis.yml`. Each push to this folder starts a Windows build. When it finishes, open the workflow run's **Artifacts** section and download `Smart-Buwaba-Jarvis-Windows`.
 
-## Next milestones
-1. Test the UI, microphone, and speech output on the target Windows 10 PC.
-2. Add more safe, allowlisted window and keyboard/mouse actions with confirmation prompts.
-3. Add a secure AI backend for open-ended conversation.
-4. Package and test a Windows installer/executable.
+## Voice notes
+The voice recognizer uses the Windows speech-recognition language installed on the PC. If voice recognition does not start, check Windows Settings > Time & Language > Speech and microphone privacy/permissions. Text chat still works without a microphone.
+
+## Safety
+Jarvis does not run arbitrary PowerShell/CMD text, execute unknown downloads, modify security settings, or automate bank transactions. PC commands are intentionally allowlisted. Sensitive or destructive actions should require clear confirmation and must not expose passwords, PINs, or banking credentials.
+
+## Current limitations
+- This is a first Windows desktop build, not a fully autonomous operator.
+- The app can launch approved tools and perform a small set of safe desktop actions; unrestricted mouse/keyboard control is not enabled.
+- AI replies require the existing Smart Buwaba backend and internet access.
+- The executable must be built on Windows by the included GitHub Actions workflow or Visual Studio; this source repository itself is not a precompiled installer.
