@@ -13,6 +13,10 @@ A WPF desktop assistant for Windows 10 with Smart Buwaba AI chat, voice output, 
 - Volume up/down/mute, media play/pause/next/previous, screenshot shortcut, Windows Search, Start menu, show desktop, refresh, and lock PC.
 - Quick commands are matched locally; other messages are sent to the configured AI backend.
 
+## AI connection repair
+
+The desktop client now displays the server's returned error details instead of a generic connection message. The backend route uses the documented `gpt-6-luna` model. The deployed Vercel project still needs a valid `OPENAI_API_KEY` environment variable; never put that key in this repository or in the desktop app.
+
 ## Requirements
 - Windows 10.
 - .NET Framework 4.8.
